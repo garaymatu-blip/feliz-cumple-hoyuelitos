@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página Personal - Editable</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- EDITOR (solo visible en desktop para editar) -->
+    <div id="editorPanel" class="editor-panel">
+        <div class="editor-header">
+            <h3>✏️ Editor</h3>
+            <button id="toggleEditor" class="btn-close">✕</button>
+        </div>
+        
+        <div class="editor-section">
+            <h4>Foto Principal</h4>
+            <input type="file" id="mainPhoto" accept="image/*">
+            <input type="text" id="mainName" placeholder="Tu nombre">
+        </div>
+
+        <div class="editor-section">
+            <h4>Fotos Adicionales</h4>
+            <div id="photoSlots">
+                <div class="photo-slot">
+                    <input type="file" class="photo-input" accept="image/*">
+                    <input type="text" class="photo-name" placeholder="Nombre 1">
+                </div>
+                <div class="photo-slot">
+                    <input type="file" class="photo-input" accept="image/*">
+                    <input type="text" class="photo-name" placeholder="Nombre 2">
+                </div>
+                <div class="photo-slot">
+                    <input type="file" class="photo-input" accept="image/*">
+                    <input type="text" class="photo-name" placeholder="Nombre 3">
+                </div>
+            </div>
+        </div>
+
+        <button id="saveChanges" class="btn-save">💾 Guardar Cambios</button>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="editorOverlay" class="overlay"></div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <div class="main-photo">
+            <img id="mainPhotoImg" src="https://via.placeholder.com/400x400/4A90E2/FFFFFF?text=TU+FOTO" alt="Foto principal">
+            <div class="name-overlay" id="mainNameOverlay">TU NOMBRE</div>
+        </div>
+
+        <div class="photos-grid">
+            <div class="photo-card" data-index="0">
+                <img id="photo1" src="https://via.placeholder.com/250x300/50C878/FFFFFF?text=Foto+1" alt="Foto 1">
+                <div class="name-tag" id="name1">NOMBRE 1</div>
+            </div>
+            <div class="photo-card" data-index="1">
+                <img id="photo2" src="https://via.placeholder.com/250x300/E94B3C/FFFFFF?text=Foto+2" alt="Foto 2">
+                <div class="name-tag" id="name2">NOMBRE 2</div>
+            </div>
+            <div class="photo-card" data-index="2">
+                <img id="photo3" src="https://via.placeholder.com/250x300/F7CA18/FFFFFF?text=Foto+3" alt="Foto 3">
+                <div class="name-tag" id="name3">NOMBRE 3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN EDITOR (solo desktop) -->
+    <button id="openEditor" class="edit-btn">✏️ Editar</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
